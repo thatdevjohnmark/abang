@@ -1,0 +1,315 @@
+ABANG TRANSPORTATION - MOBILE APP BACKEND CONNECTIONS
+================================================================
+
+PROJECT OVERVIEW
+===============
+Project Name: ABANG Transportation Service
+Mobile Platform: React Native / Flutter
+Backend: Laravel 10.x API
+Route: San Jose City ↔ Cabanatuan
+Service Type: Modern Jeepney Transportation
+
+================================================================
+
+CURRENTLY AVAILABLE API ENDPOINTS (READY FOR MOBILE APP)
+========================================================
+
+1. AUTHENTICATION ENDPOINTS
+---------------------------
+✅ POST /api/v1/login - User login
+✅ POST /api/v1/register - User registration  
+✅ POST /api/v1/logout - User logout (requires auth)
+
+2. DRIVER MANAGEMENT ENDPOINTS
+------------------------------
+✅ GET /api/v1/drivers - Get all active drivers
+✅ GET /api/v1/drivers/{id} - Get specific driver details
+✅ GET /api/v1/drivers/nearby - Get drivers near location
+✅ GET /api/v1/drivers/locations - Get real-time driver locations
+✅ POST /api/v1/driver/location - Update driver location (drivers only)
+
+3. ROUTE INFORMATION ENDPOINTS
+------------------------------
+✅ GET /api/v1/routes - Get all routes
+✅ GET /api/v1/routes/{id} - Get specific route details
+
+4. TESTING ENDPOINTS
+--------------------
+✅ GET /api/v1/test - Test API connectivity and user counts
+
+================================================================
+
+MISSING API ENDPOINTS (NEED TO BE CREATED)
+==========================================
+
+1. USER PROFILE MANAGEMENT
+--------------------------
+❌ GET /api/v1/profile - Get user profile (requires auth)
+❌ PUT /api/v1/profile - Update user profile (requires auth)
+❌ DELETE /api/v1/profile - Delete user account (requires auth)
+❌ PUT /api/v1/profile/password - Change password (requires auth)
+❌ PUT /api/v1/profile/avatar - Update profile picture (requires auth)
+
+2. LOCATION MANAGEMENT
+----------------------
+❌ GET /api/v1/locations - Get all locations
+❌ GET /api/v1/locations/{id} - Get specific location
+❌ POST /api/v1/location/update - Update user location (requires auth)
+❌ GET /api/v1/locations/nearby - Get locations near coordinates
+❌ POST /api/v1/location/save - Save favorite location (requires auth)
+❌ GET /api/v1/location/saved - Get saved locations (requires auth)
+
+3. RESERVATION SYSTEM (CRITICAL FOR MOBILE APP)
+-----------------------------------------------
+❌ GET /api/v1/reservations - Get user's reservations (requires auth)
+❌ POST /api/v1/reservations - Create new reservation (requires auth)
+❌ GET /api/v1/reservations/{id} - Get reservation details (requires auth)
+❌ PUT /api/v1/reservations/{id} - Update reservation (requires auth)
+❌ DELETE /api/v1/reservations/{id} - Cancel reservation (requires auth)
+❌ GET /api/v1/reservations/{id}/track - Track reservation status (requires auth)
+❌ POST /api/v1/reservations/{id}/confirm - Confirm reservation (requires auth)
+❌ POST /api/v1/reservations/{id}/complete - Complete reservation (requires auth)
+
+4. NOTIFICATION SYSTEM
+----------------------
+❌ GET /api/v1/notifications - Get user notifications (requires auth)
+❌ PUT /api/v1/notifications/{id}/read - Mark notification as read (requires auth)
+❌ DELETE /api/v1/notifications/{id} - Delete notification (requires auth)
+❌ PUT /api/v1/notifications/read-all - Mark all notifications as read (requires auth)
+❌ GET /api/v1/notifications/unread-count - Get unread count (requires auth)
+
+5. PAYMENT INTEGRATION (FUTURE)
+-------------------------------
+❌ POST /api/v1/payments - Process payment (requires auth)
+❌ GET /api/v1/payments/{id} - Get payment details (requires auth)
+❌ GET /api/v1/payments/history - Get payment history (requires auth)
+❌ POST /api/v1/payments/refund - Request refund (requires auth)
+❌ GET /api/v1/payments/methods - Get payment methods (requires auth)
+
+6. RATING & REVIEW SYSTEM (FUTURE)
+----------------------------------
+❌ POST /api/v1/ratings - Submit rating (requires auth)
+❌ GET /api/v1/ratings/{driver_id} - Get driver ratings
+❌ PUT /api/v1/ratings/{id} - Update rating (requires auth)
+❌ DELETE /api/v1/ratings/{id} - Delete rating (requires auth)
+
+================================================================
+
+REQUIRED API CONTROLLERS TO CREATE
+==================================
+
+1. UserController.php
+---------------------
+Location: app/Http/Controllers/Api/UserController.php
+Methods needed:
+- getProfile() - Get authenticated user profile
+- updateProfile() - Update user profile
+- deleteProfile() - Delete user account
+- updatePassword() - Change password
+- updateAvatar() - Update profile picture
+- updateLocation() - Update user location
+
+2. LocationController.php
+-------------------------
+Location: app/Http/Controllers/Api/LocationController.php
+Methods needed:
+- index() - Get all locations
+- show() - Get specific location
+- nearby() - Get locations near coordinates
+- updateUserLocation() - Update authenticated user location
+- saveLocation() - Save favorite location
+- getSavedLocations() - Get user's saved locations
+
+3. ReservationController.php
+----------------------------
+Location: app/Http/Controllers/Api/ReservationController.php
+Methods needed:
+- index() - Get user's reservations
+- store() - Create new reservation
+- show() - Get reservation details
+- update() - Update reservation
+- destroy() - Cancel reservation
+- track() - Track reservation status
+- confirm() - Confirm reservation
+- complete() - Complete reservation
+
+4. NotificationController.php
+-----------------------------
+Location: app/Http/Controllers/Api/NotificationController.php
+Methods needed:
+- index() - Get user notifications
+- markAsRead() - Mark notification as read
+- destroy() - Delete notification
+- markAllAsRead() - Mark all notifications as read
+- getUnreadCount() - Get unread count
+
+5. PaymentController.php (FUTURE)
+--------------------------------
+Location: app/Http/Controllers/Api/PaymentController.php
+Methods needed:
+- process() - Process payment
+- show() - Get payment details
+- history() - Get payment history
+- refund() - Request refund
+- getMethods() - Get payment methods
+
+6. RatingController.php (FUTURE)
+--------------------------------
+Location: app/Http/Controllers/Api/RatingController.php
+Methods needed:
+- store() - Submit rating
+- show() - Get driver ratings
+- update() - Update rating
+- destroy() - Delete rating
+
+================================================================
+
+MOBILE APP CONNECTION REQUIREMENTS
+==================================
+
+1. AUTHENTICATION FLOW
+----------------------
+Mobile app needs to:
+- Store auth token securely (AsyncStorage/Keychain)
+- Include token in all API requests (Authorization header)
+- Handle token expiration (401 responses)
+- Auto-refresh tokens when needed
+- Implement auto-login functionality
+- Handle logout and token cleanup
+
+2. REAL-TIME FEATURES
+---------------------
+Mobile app needs to:
+- Poll driver locations every 30 seconds
+- WebSocket connection for live updates (future)
+- Background location tracking (for drivers)
+- Push notifications for reservation updates
+- Real-time map updates
+- Live ETA calculations
+
+3. LOCATION SERVICES
+--------------------
+Mobile app needs to:
+- Get user's current location (GPS)
+- Send location updates to backend
+- Calculate distances and ETAs
+- Handle location permissions
+- Geofencing for pickup/dropoff
+- Offline location caching
+
+4. OFFLINE CAPABILITIES
+-----------------------
+Mobile app needs to:
+- Cache route information locally
+- Store reservation data locally
+- Sync when connection restored
+- Handle offline booking attempts
+- Queue actions for later sync
+- Show offline indicators
+
+5. ERROR HANDLING
+-----------------
+Mobile app needs to:
+- Handle network errors gracefully
+- Show appropriate error messages
+- Retry failed requests
+- Handle API rate limiting
+- Validate data before sending
+- Log errors for debugging
+
+6. SECURITY REQUIREMENTS
+------------------------
+Mobile app needs to:
+- Encrypt sensitive data
+- Validate all inputs
+- Secure token storage
+- Certificate pinning (optional)
+- Biometric authentication (optional)
+- App integrity checks
+
+================================================================
+
+PRIORITY IMPLEMENTATION ORDER
+=============================
+
+PHASE 1: CORE USER FEATURES (HIGH PRIORITY)
+-------------------------------------------
+1. UserController - Profile management
+2. LocationController - Location services  
+3. ReservationController - Booking system
+
+PHASE 2: ENHANCED FEATURES (MEDIUM PRIORITY)
+--------------------------------------------
+4. NotificationController - Push notifications
+5. PaymentController - Payment processing
+
+PHASE 3: ADVANCED FEATURES (LOW PRIORITY)
+-----------------------------------------
+6. RatingController - User ratings and reviews
+7. AnalyticsController - Usage statistics
+
+================================================================
+
+TECHNICAL SPECIFICATIONS
+========================
+
+API RESPONSE FORMAT
+-------------------
+All API responses should follow this format:
+{
+    "success": true/false,
+    "message": "Response message",
+    "data": { ... },
+    "errors": { ... } (if validation fails)
+}
+
+AUTHENTICATION HEADERS
+---------------------
+All authenticated requests must include:
+Authorization: Bearer {token}
+Content-Type: application/json
+Accept: application/json
+
+ERROR CODES
+-----------
+200 - Success
+201 - Created
+400 - Bad Request
+401 - Unauthorized
+403 - Forbidden
+404 - Not Found
+422 - Validation Error
+500 - Server Error
+
+================================================================
+
+SUMMARY STATISTICS
+==================
+
+CURRENTLY AVAILABLE: 8 API endpoints
+MISSING FOR MOBILE APP: 25+ API endpoints
+TOTAL NEEDED: 33+ API endpoints
+
+MOBILE APP READINESS: 70% complete
+MISSING CRITICAL FEATURES: 30% (Reservation system, User profiles)
+
+================================================================
+
+NEXT STEPS
+==========
+
+1. Create missing API controllers
+2. Implement reservation system
+3. Add user profile management
+4. Set up notification system
+5. Test all endpoints
+6. Create mobile app API client
+7. Implement real-time features
+8. Add payment integration
+
+================================================================
+
+This document serves as a comprehensive guide for implementing
+all backend connections required for the ABANG mobile app.
+Each missing endpoint should be implemented following Laravel
+best practices and proper API documentation standards. 

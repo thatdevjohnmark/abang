@@ -1,0 +1,485 @@
+/* 
+ * ABANG Transport Brand Color Palette
+ * Modern and cohesive color system for tech/transport brand
+ */
+
+:root {
+    /* Primary Brand Colors */
+    --primary-blue: #0072AE;         /* rgb(0, 114, 174) - Professional blue */
+    --secondary-orange: #D05842;     /* rgb(208, 88, 66) - Warm orange-red */
+    
+    /* Accent Colors */
+    --golden-yellow: #EFBF27;        /* rgb(239, 191, 39) - Golden yellow */
+    --bright-red: #E51B1F;           /* rgb(229, 27, 31) - Bright red */
+    --fresh-cyan: #4CC4E3;           /* rgb(76, 196, 227) - Fresh cyan */
+    
+    /* Neutral Colors */
+    --light-neutral: #F5F5F5;        /* rgb(245, 245, 245) - Clean light neutral */
+    --deep-charcoal: #1A1A1A;        /* rgb(26, 26, 26) - Deep charcoal */
+    
+    /* Semantic Colors */
+    --success-color: var(--fresh-cyan);
+    --warning-color: var(--golden-yellow);
+    --danger-color: var(--bright-red);
+    --info-color: var(--primary-blue);
+    
+    /* Background Variations */
+    --bg-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--fresh-cyan) 100%);
+    --bg-secondary: linear-gradient(135deg, var(--secondary-orange) 0%, var(--golden-yellow) 100%);
+    --bg-neutral: var(--light-neutral);
+    --bg-dark: var(--deep-charcoal);
+    
+    /* Text Colors */
+    --text-primary: var(--deep-charcoal);
+    --text-secondary: rgba(26, 26, 26, 0.7);
+    --text-muted: rgba(26, 26, 26, 0.5);
+    --text-light: var(--light-neutral);
+    
+    /* Border Colors */
+    --border-light: rgba(245, 245, 245, 0.3);
+    --border-primary: var(--primary-blue);
+    --border-secondary: var(--secondary-orange);
+    
+    /* Shadow Colors */
+    --shadow-light: rgba(26, 26, 26, 0.1);
+    --shadow-medium: rgba(26, 26, 26, 0.15);
+    --shadow-heavy: rgba(26, 26, 26, 0.25);
+}
+
+/* Global Brand Styling */
+body {
+    color: var(--text-primary);
+    background: #FAFBFC;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+/* Clean Minimal Layout */
+.minimal-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--deep-charcoal);
+    margin: 0;
+    letter-spacing: -0.025em;
+}
+
+.page-subtitle {
+    font-size: 0.95rem;
+    color: #64748B;
+    margin-top: 0.25rem;
+    font-weight: 400;
+}
+
+/* Bootstrap Override - Primary Colors */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--fresh-cyan) 100%);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 114, 174, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--fresh-cyan) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 114, 174, 0.4);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--secondary-orange) 0%, var(--golden-yellow) 100%);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(208, 88, 66, 0.3);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, var(--secondary-orange) 0%, var(--golden-yellow) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(208, 88, 66, 0.4);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--golden-yellow);
+    border: none;
+    color: var(--deep-charcoal);
+    box-shadow: 0 4px 15px rgba(239, 191, 39, 0.3);
+}
+
+.btn-danger {
+    background: var(--bright-red);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(229, 27, 31, 0.3);
+}
+
+.btn-info {
+    background: var(--fresh-cyan);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(76, 196, 227, 0.3);
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 15px;
+    background: rgba(245, 245, 245, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px var(--shadow-light);
+}
+
+.card-header {
+    background: var(--bg-primary);
+    color: white;
+    border-radius: 15px 15px 0 0 !important;
+    border: none;
+    padding: 1.5rem;
+    font-weight: 600;
+}
+
+.card-header.bg-success {
+    background: var(--bg-secondary);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    border: 2px solid var(--border-light);
+    border-radius: 8px;
+    background: rgba(245, 245, 245, 0.9);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 114, 174, 0.15);
+    background: var(--light-neutral);
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Text Colors */
+.text-primary {
+    color: var(--primary-blue) !important;
+}
+
+.text-success {
+    color: var(--secondary-orange) !important;
+}
+
+.text-warning {
+    color: var(--golden-yellow) !important;
+}
+
+.text-danger {
+    color: var(--bright-red) !important;
+}
+
+.text-info {
+    color: var(--fresh-cyan) !important;
+}
+
+/* Background Colors */
+.bg-primary {
+    background: var(--bg-primary) !important;
+}
+
+.bg-success {
+    background: var(--bg-secondary) !important;
+}
+
+.bg-warning {
+    background: var(--golden-yellow) !important;
+}
+
+.bg-danger {
+    background: var(--bright-red) !important;
+}
+
+.bg-info {
+    background: var(--fresh-cyan) !important;
+}
+
+/* Alerts */
+.alert-primary {
+    background: linear-gradient(135deg, rgba(0, 114, 174, 0.1) 0%, rgba(76, 196, 227, 0.1) 100%);
+    border: 1px solid rgba(0, 114, 174, 0.2);
+    color: var(--primary-blue);
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(208, 88, 66, 0.1) 0%, rgba(239, 191, 39, 0.1) 100%);
+    border: 1px solid rgba(208, 88, 66, 0.2);
+    color: var(--secondary-orange);
+}
+
+.alert-warning {
+    background: rgba(239, 191, 39, 0.1);
+    border: 1px solid rgba(239, 191, 39, 0.2);
+    color: var(--deep-charcoal);
+}
+
+.alert-danger {
+    background: rgba(229, 27, 31, 0.1);
+    border: 1px solid rgba(229, 27, 31, 0.2);
+    color: var(--bright-red);
+}
+
+/* Tables */
+.table {
+    color: var(--text-primary);
+}
+
+.table-primary {
+    background: rgba(0, 114, 174, 0.1);
+}
+
+.table-success {
+    background: rgba(208, 88, 66, 0.1);
+}
+
+/* Navigation */
+.navbar-brand {
+    color: var(--primary-blue) !important;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-blue) !important;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    background: var(--bg-dark);
+}
+
+.sidebar .nav-link {
+    color: var(--text-light) !important;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    color: var(--golden-yellow) !important;
+    background: rgba(239, 191, 39, 0.1);
+}
+
+/* Modern Glass Effect */
+.glass-effect {
+    background: rgba(245, 245, 245, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient Text */
+.gradient-text-primary {
+    background: linear-gradient(135deg, var(--primary-blue), var(--fresh-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-text-secondary {
+    background: linear-gradient(135deg, var(--secondary-orange), var(--golden-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Compact Form Styling */
+.card-body.py-3 {
+    padding: 1rem 1.25rem !important;
+}
+
+.card-header.py-2 {
+    padding: 0.75rem 1.25rem !important;
+}
+
+.form-label {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.form-control, .form-select {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+.form-text {
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.row.mb-2 {
+    margin-bottom: 0.75rem !important;
+}
+
+.alert.py-2 {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+/* Enhanced Pop-up Modal Styling */
+.modal {
+    backdrop-filter: blur(8px);
+}
+
+.modal-backdrop {
+    background-color: rgba(26, 26, 26, 0.6);
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+    transform: translate(0, -50px) scale(0.9);
+    opacity: 0;
+}
+
+.modal.show .modal-dialog {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(26, 26, 26, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    animation: modalPop 0.4s ease-out;
+}
+
+@keyframes modalPop {
+    0% {
+        transform: scale(0.8) translateY(-20px);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.02) translateY(-5px);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--fresh-cyan) 100%);
+    color: white;
+    border: none;
+    padding: 1.25rem 1.75rem;
+    position: relative;
+}
+
+.modal-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--golden-yellow) 0%, var(--secondary-orange) 100%);
+}
+
+.modal-header .modal-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.025em;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+    transition: all 0.2s ease;
+    background-size: 1.2em;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: 2rem 1.75rem;
+    background: linear-gradient(135deg, #FAFBFC 0%, #F8FAFC 100%);
+    position: relative;
+}
+
+.modal-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--primary-blue) 50%, transparent 100%);
+    opacity: 0.3;
+}
+
+.modal-footer {
+    border-top: 1px solid #E2E8F0;
+    padding: 1.25rem 1.75rem;
+    background: linear-gradient(135deg, #F8FAFC 0%, #FAFBFC 100%);
+    gap: 0.75rem;
+}
+
+.modal-dialog.modal-lg {
+    max-width: 750px;
+    margin: 1.75rem auto;
+}
+
+.modal-dialog.modal-md {
+    max-width: 650px;
+    margin: 1.75rem auto;
+}
+
+.modal-dialog-centered {
+    min-height: calc(100vh - 3.5rem);
+}
+
+/* Enhanced button styling in modals */
+.modal-footer .btn {
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.modal-footer .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Form validation styling for modals */
+.form-control.is-invalid, .form-select.is-invalid {
+    border-color: var(--bright-red);
+    box-shadow: 0 0 0 0.2rem rgba(229, 27, 31, 0.15);
+}
+
+.invalid-feedback {
+    display: block;
+    color: var(--bright-red);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}

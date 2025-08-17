@@ -1,0 +1,151 @@
+users [icon: user, color: blue] {
+  id int pk
+  name string
+  email string unique
+  password string
+  profile_image string
+  phone string
+  user_type enum('driver', 'passenger')
+  rating number
+  status enum('active', 'inactive', 'banned')
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+user_locations [icon: map-pin, color: orange] {
+  id int pk
+  user_id int
+  latitude number
+  longitude number
+  speed number
+  updatedAt timestamp
+}
+
+user_saved_locations [icon: bookmark, color: yellow] {
+  id int pk
+  user_id int
+  name string
+  address string
+  latitude number
+  longitude number
+  createdAt timestamp
+}
+
+driver_vehicles [icon: truck, color: purple] {
+  id int pk
+  driver_id int
+  vehicle_type string
+  plate_number string
+  capacity number
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+locations [icon: map-pin, color: orange] {
+  id int pk
+  name string
+  latitude number
+  longitude number
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+routes [icon: map, color: cyan] {
+  id int pk
+  name string
+  origin_location_id int
+  destination_location_id int
+  distance_km number
+  estimated_time_min number
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+reservations [icon: car, color: green] {
+  id int pk
+  passenger_id int
+  driver_id int
+  route_id int
+  pickup_latitude number
+  pickup_longitude number
+  dropoff_latitude number
+  dropoff_longitude number
+  status enum('pending', 'accepted', 'completed', 'cancelled')
+  fare number
+  eta timestamp
+  passengers_on_board number
+  current_location_lat number      // driver's live location latitude
+  current_location_lng number      // driver's live location longitude
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+ride_history [icon: clock, color: gray] {
+  id int pk
+  reservation_id int
+  passenger_id int
+  driver_id int
+  started_at timestamp
+  ended_at timestamp
+  total_duration number
+  total_distance number
+  final_fare number
+  rating_by_passenger number
+  
+}
+
+admins [icon: shield, color: red] {
+  id int pk
+  name string
+  email string unique
+  password string
+  role enum('superadmin', 'operator')
+  status enum('active', 'inactive')
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+admin_logs [icon: file-text, color: red] {
+  id int pk
+  admin_id int
+  action string
+  target_table string
+  target_id int
+  description string
+  createdAt timestamp
+}
+
+admin_reports [icon: bar-chart, color: red] {
+  id int pk
+  title string
+  generated_by int
+  data json
+  createdAt timestamp
+}
+
+ride_tracking [icon: navigation, color: teal] {
+  id int pk
+  reservation_id int
+  driver_id int
+  latitude number
+  longitude number
+  speed number
+  heading number         // optional: direction in degrees (0-360)
+  recorded_at timestamp
+}
+
+ride_tracking.reservation_id > reservations.id
+ride_tracking.driver_id > users.id
+user_locations.user_id > users.id
+user_saved_locations.user_id > users.id
+driver_vehicles.driver_id > users.id
+routes.origin_location_id > locations.id
+routes.destination_location_id > locations.id
+reservations.passenger_id > users.id
+reservations.driver_id > users.id
+reservations.route_id > routes.id
+ride_history.reservation_id > reservations.id
+ride_history.passenger_id > users.id
+ride_history.driver_id > users.id
+admin_logs.admin_id > admins.id
+admin_reports.generated_by > admins.id
