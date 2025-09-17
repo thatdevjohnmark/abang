@@ -22,7 +22,7 @@ class OperatorMiddleware
 
         // Check if user is an operator
         $user = auth('web')->user();
-        if ($user->role !== 'operator') {
+        if ($user->user_type !== 'operator') {
             return redirect()->back()->with('error', 'Access denied. Only operators can access this page.');
         }
 

@@ -652,10 +652,6 @@ Test API connectivity and get system statistics.
 - `PUT /api/v1/reservations/{id}` - Update reservation
 - `DELETE /api/v1/reservations/{id}` - Cancel reservation
 
-### **Payment Integration**
-- `POST /api/v1/payments` - Process payment
-- `GET /api/v1/payments/{id}` - Get payment status
-- `POST /api/v1/payments/verify` - Verify payment
 
 ### **Notifications**
 - `GET /api/v1/notifications` - Get user notifications

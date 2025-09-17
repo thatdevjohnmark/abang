@@ -1,151 +1,500 @@
+// ========================================
+// ABANG TRANSPORTATION SYSTEM - DATABASE DESIGN
+// Updated based on Laravel Migrations and Normalization
+// ========================================
+
+// ========================================
+// CORE USER & PROFILE MANAGEMENT (NORMALIZED)
+// ========================================
+
 users [icon: user, color: blue] {
-  id int pk
+  id bigint pk
+  external_id uuid unique
   name string
   email string unique
+  email_verified_at timestamp nullable
   password string
-  profile_image string
-  phone string
-  user_type enum('driver', 'passenger')
-  rating number
-  status enum('active', 'inactive', 'banned')
-  createdAt timestamp
-  updatedAt timestamp
+  profile_image string nullable
+  phone string nullable
+  user_type enum('driver', 'passenger', 'operator', 'superadmin')
+  status enum('active', 'inactive', 'banned', 'pending') default('active')
+  emergency_contact string nullable
+  address text nullable
+  remember_token string
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(user_type, status)
+  index(email)
+  index(status)
+  index(user_type)
+  index(external_id)
 }
 
+driver_profiles [icon: user-check, color: green] {
+  user_id bigint pk
+  operator_id bigint nullable
+  is_online boolean default(false)
+  rating float default(0)
+  
+  // Indexes
+  index(operator_id, is_online)
+}
+
+passenger_profiles [icon: user-plus, color: cyan] {
+  user_id bigint pk
+  rating float default(0)
+}
+
+admin_data [icon: user-cog, color: red] {
+  user_id bigint pk
+  admin_permissions text nullable
+  admin_settings json nullable
+}
+
+// ========================================
+// ROLE-BASED PERMISSION SYSTEM (spatie/laravel-permission)
+// ========================================
+
+roles [icon: shield, color: purple] {
+  id bigint pk
+  name string
+  guard_name string
+  created_at timestamp
+  updated_at timestamp
+  
+  // Unique constraint
+  unique(name, guard_name)
+}
+
+permissions [icon: key, color: orange] {
+  id bigint pk
+  name string
+  guard_name string
+  created_at timestamp
+  updated_at timestamp
+  
+  // Unique constraint
+  unique(name, guard_name)
+}
+
+model_has_permissions [icon: link, color: gray] {
+  permission_id bigint pk
+  model_type string pk
+  model_id bigint pk
+}
+
+model_has_roles [icon: link, color: gray] {
+  role_id bigint pk
+  model_type string pk
+  model_id bigint pk
+}
+
+role_has_permissions [icon: link, color: gray] {
+  permission_id bigint pk
+  role_id bigint pk
+}
+
+// ========================================
+// LOCATION & TRACKING
+// ========================================
+
 user_locations [icon: map-pin, color: orange] {
-  id int pk
-  user_id int
-  latitude number
-  longitude number
-  speed number
-  updatedAt timestamp
+  id bigint pk
+  external_id uuid unique
+  user_id bigint
+  latitude decimal(10, 7)
+  longitude decimal(10, 7)
+  speed float nullable
+  heading smallint nullable
+  accuracy smallint nullable
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(user_id, updated_at)
+  index(external_id)
 }
 
 user_saved_locations [icon: bookmark, color: yellow] {
-  id int pk
-  user_id int
+  id bigint pk
+  external_id uuid unique
+  user_id bigint
   name string
   address string
-  latitude number
-  longitude number
-  createdAt timestamp
-}
-
-driver_vehicles [icon: truck, color: purple] {
-  id int pk
-  driver_id int
-  vehicle_type string
-  plate_number string
-  capacity number
-  createdAt timestamp
-  updatedAt timestamp
+  latitude decimal(10, 8)
+  longitude decimal(11, 8)
+  is_favorite boolean default(false)
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(user_id)
+  index(user_id, is_favorite)
+  index(external_id)
 }
 
 locations [icon: map-pin, color: orange] {
-  id int pk
+  id bigint pk
   name string
-  latitude number
-  longitude number
-  createdAt timestamp
-  updatedAt timestamp
+  latitude decimal(10, 7)
+  longitude decimal(10, 7)
+  created_at timestamp
+  updated_at timestamp
 }
+
+// ========================================
+// VEHICLE MANAGEMENT
+// ========================================
+
+driver_vehicles [icon: truck, color: purple] {
+  id bigint pk
+  external_id uuid unique
+  driver_id bigint nullable
+  operator_id bigint nullable
+  vehicle_type enum('Modern Jeepney', 'Bus', 'Van') default('Modern Jeepney')
+  plate_number string unique
+  model string nullable
+  color string nullable
+  capacity integer default(20)
+  status enum('active', 'inactive', 'maintenance', 'available', 'in_use') default('active')
+  features json nullable
+  registration_date date nullable
+  insurance_expiry date nullable
+  notes text nullable
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(driver_id, status)
+  index(operator_id, status)
+  index(plate_number)
+  index(status)
+  index(vehicle_type)
+  index(external_id)
+}
+
+// ========================================
+// ROUTE MANAGEMENT (NORMALIZED)
+// ========================================
 
 routes [icon: map, color: cyan] {
-  id int pk
+  id bigint pk
+  external_id uuid unique
   name string
-  origin_location_id int
-  destination_location_id int
-  distance_km number
-  estimated_time_min number
-  createdAt timestamp
-  updatedAt timestamp
+  origin_location_id bigint
+  destination_location_id bigint
+  fare_amount decimal(8, 2) default(50.00)
+  distance_km decimal(8, 2) nullable
+  estimated_time_min integer nullable
+  status enum('active', 'inactive', 'maintenance') default('active')
+  waypoints json nullable
+  description text nullable
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(status, created_at)
+  index(name)
+  index(status)
+  index(external_id)
 }
 
+// ========================================
+// RESERVATION SYSTEM (SIMPLIFIED)
+// ========================================
+
 reservations [icon: car, color: green] {
-  id int pk
-  passenger_id int
-  driver_id int
-  route_id int
-  pickup_latitude number
-  pickup_longitude number
-  dropoff_latitude number
-  dropoff_longitude number
-  status enum('pending', 'accepted', 'completed', 'cancelled')
-  fare number
-  eta timestamp
-  passengers_on_board number
-  current_location_lat number      // driver's live location latitude
-  current_location_lng number      // driver's live location longitude
-  createdAt timestamp
-  updatedAt timestamp
+  id bigint pk
+  external_id uuid unique
+  passenger_id bigint
+  driver_id bigint nullable
+  route_id bigint
+  vehicle_id bigint nullable
+  pickup_latitude decimal(10, 8)
+  pickup_longitude decimal(11, 8)
+  dropoff_latitude decimal(10, 8)
+  dropoff_longitude decimal(11, 8)
+  pickup_address string nullable
+  dropoff_address string nullable
+  status enum('pending', 'accepted', 'in_progress', 'completed', 'cancelled', 'no_show') default('pending')
+  fare decimal(8, 2) nullable
+  distance decimal(8, 2) nullable
+  estimated_duration integer nullable
+  eta timestamp nullable
+  actual_pickup_time timestamp nullable
+  actual_dropoff_time timestamp nullable
+  passengers_on_board integer default(1)
+  special_instructions text nullable
+  driver_rating decimal(2, 1) nullable
+  passenger_rating decimal(2, 1) nullable
+  cancellation_reason text nullable
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(status, created_at)
+  index(passenger_id, status)
+  index(driver_id, status)
+  index(route_id, status)
+  index(created_at)
+  index(eta)
+  index(external_id)
+}
+
+// ========================================
+// RIDE TRACKING & HISTORY
+// ========================================
+
+ride_tracking [icon: navigation, color: teal] {
+  id bigint pk
+  external_id uuid unique
+  reservation_id bigint
+  driver_id bigint
+  latitude decimal(10, 8)
+  longitude decimal(11, 8)
+  speed decimal(5, 2) nullable
+  heading integer nullable
+  recorded_at timestamp
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(reservation_id)
+  index(driver_id)
+  index(recorded_at)
+  index(external_id)
 }
 
 ride_history [icon: clock, color: gray] {
-  id int pk
-  reservation_id int
-  passenger_id int
-  driver_id int
+  id bigint pk
+  external_id uuid unique
+  reservation_id bigint
+  passenger_id bigint
+  driver_id bigint
   started_at timestamp
-  ended_at timestamp
-  total_duration number
-  total_distance number
-  final_fare number
-  rating_by_passenger number
+  ended_at timestamp nullable
+  total_duration integer nullable
+  total_distance decimal(8, 2) nullable
+  final_fare decimal(8, 2)
+  rating_by_passenger integer nullable
+  created_at timestamp
+  updated_at timestamp
   
+  // Indexes
+  index(reservation_id)
+  index(passenger_id)
+  index(driver_id)
+  index(started_at)
+  index(external_id)
 }
 
-admins [icon: shield, color: red] {
-  id int pk
-  name string
-  email string unique
-  password string
-  role enum('superadmin', 'operator')
-  status enum('active', 'inactive')
-  createdAt timestamp
-  updatedAt timestamp
-}
+// ========================================
+// ADMIN LOGGING & REPORTING
+// ========================================
 
 admin_logs [icon: file-text, color: red] {
-  id int pk
-  admin_id int
+  id bigint pk
+  admin_id bigint
   action string
   target_table string
-  target_id int
-  description string
-  createdAt timestamp
+  target_id bigint nullable
+  description text nullable
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(admin_id)
+  index(action)
+  index(target_table)
+  index(created_at)
 }
 
 admin_reports [icon: bar-chart, color: red] {
-  id int pk
+  id bigint pk
   title string
-  generated_by int
+  generated_by bigint
   data json
-  createdAt timestamp
+  created_at timestamp
+  updated_at timestamp
+  
+  // Indexes
+  index(generated_by)
+  index(created_at)
 }
 
-ride_tracking [icon: navigation, color: teal] {
-  id int pk
-  reservation_id int
-  driver_id int
-  latitude number
-  longitude number
-  speed number
-  heading number         // optional: direction in degrees (0-360)
-  recorded_at timestamp
+// ========================================
+// SYSTEM TABLES (Laravel Defaults)
+// ========================================
+
+cache [icon: database, color: gray] {
+  key string pk
+  value text
+  expiration int
 }
 
-ride_tracking.reservation_id > reservations.id
-ride_tracking.driver_id > users.id
+cache_locks [icon: database, color: gray] {
+    key string pk
+    owner string
+    expiration int
+}
+
+jobs [icon: queue, color: gray] {
+  id bigint pk
+  queue string
+  payload text
+  attempts int
+  reserved_at int nullable
+  available_at int
+  created_at int
+}
+
+job_batches [icon: queue, color: gray] {
+  id string pk
+  name string
+  total_jobs int
+  pending_jobs int
+  failed_jobs int
+  failed_job_ids text
+  options text nullable
+  cancelled_at int nullable
+  created_at int
+  finished_at int nullable
+}
+
+failed_jobs [icon: error, color: red] {
+  id bigint pk
+  uuid string unique
+  connection text
+  queue text
+  payload text
+  exception text
+  failed_at timestamp
+}
+
+notifications [icon: bell, color: yellow] {
+  id uuid pk
+  type string
+  notifiable_type string
+  notifiable_id bigint
+  data text
+  read_at timestamp nullable
+  created_at timestamp
+  updated_at timestamp
+}
+
+activity_log [icon: history, color: blue] {
+  id bigint pk
+  log_name string nullable
+  description text
+  subject_type string nullable
+  subject_id bigint nullable
+  causer_type string nullable
+  causer_id bigint nullable
+  properties json nullable
+  created_at timestamp
+  updated_at timestamp
+  
+  index(log_name)
+}
+
+telescope_entries [icon: telescope, color: purple] {
+  sequence bigint pk
+  uuid uuid unique
+  batch_id uuid
+  family_hash string nullable
+  should_display_on_index boolean default(true)
+  type string(20)
+  content longtext
+  created_at datetime
+}
+
+// ========================================
+// FOREIGN KEY RELATIONSHIPS
+// ========================================
+
+// User Relationships
+users ||--|{ driver_profiles : "has profile"
+users ||--|{ passenger_profiles : "has profile"
+users ||--|{ admin_data : "has admin data"
+driver_profiles |o--|| users : "managed by (operator)"
+
+// Permission Relationships (handled by spatie)
+model_has_permissions.permission_id > permissions.id
+model_has_roles.role_id > roles.id
+role_has_permissions.permission_id > permissions.id
+role_has_permissions.role_id > roles.id
+
+// Location Relationships
 user_locations.user_id > users.id
 user_saved_locations.user_id > users.id
-driver_vehicles.driver_id > users.id
+
+// Route Relationships
 routes.origin_location_id > locations.id
 routes.destination_location_id > locations.id
-reservations.passenger_id > users.id
-reservations.driver_id > users.id
-reservations.route_id > routes.id
-ride_history.reservation_id > reservations.id
-ride_history.passenger_id > users.id
-ride_history.driver_id > users.id
-admin_logs.admin_id > admins.id
-admin_reports.generated_by > admins.id
+
+// Vehicle Relationships
+driver_vehicles.driver_id > users.id (onDelete: set null)
+driver_vehicles.operator_id > users.id (onDelete: set null)
+
+// Reservation Relationships
+reservations.passenger_id > users.id (onDelete: cascade)
+reservations.driver_id > users.id (onDelete: set null)
+reservations.route_id > routes.id (onDelete: cascade)
+reservations.vehicle_id > driver_vehicles.id (onDelete: set null)
+
+// Tracking Relationships
+ride_tracking.reservation_id > reservations.id (onDelete: cascade)
+ride_tracking.driver_id > users.id (onDelete: cascade)
+
+// History Relationships
+ride_history.reservation_id > reservations.id (onDelete: cascade)
+ride_history.passenger_id > users.id (onDelete: cascade)
+ride_history.driver_id > users.id (onDelete: cascade)
+
+// Admin Relationships
+admin_logs.admin_id > users.id (onDelete: cascade)
+admin_reports.generated_by > users.id (onDelete: cascade)
+
+// ========================================
+// ENTITY RELATIONSHIPS (for eraser.io / Mermaid)
+// ========================================
+
+// User & Roles
+users ||--o| driver_profiles : "is a driver"
+users ||--o| passenger_profiles : "is a passenger"
+users ||--o| admin_data : "has admin capabilities"
+users |o--|{ driver_profiles : "manages (operator)"
+roles }o--o{ users : "model_has_roles"
+
+// Spatie Permissions (Many-to-Many)
+permissions }o--o{ users : "model_has_permissions"
+roles }o--o{ permissions : "role_has_permissions"
+
+// Location & Routes
+users ||--|{ user_locations : "has"
+users ||--|{ user_saved_locations : "saves"
+locations ||--o{ routes : "is origin"
+locations ||--o{ routes : "is destination"
+
+// Vehicles
+users |o--|{ driver_vehicles : "drives"
+users |o--|{ driver_vehicles : "operates"
+
+// Reservations
+users ||--|{ reservations : "books (passenger)"
+users |o--|{ reservations : "assigned (driver)"
+routes ||--|{ reservations : "on route"
+driver_vehicles |o--|{ reservations : "uses vehicle"
+
+// Ride Lifecycle
+reservations ||--|{ ride_tracking : "tracks"
+users ||--|{ ride_tracking : "tracked driver"
+reservations ||--|| ride_history : "has history"
+users ||--|{ ride_history : "passenger history"
+users ||--|{ ride_history : "driver history"
+
+// Admin
+users ||--|{ admin_logs : "creates log"
+users ||--|{ admin_reports : "generates report"

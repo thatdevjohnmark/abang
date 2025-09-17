@@ -17,6 +17,7 @@ class RideTracking extends Model
         'speed',
         'heading',
         'recorded_at',
+        'external_id',
     ];
 
     protected $casts = [
@@ -26,6 +27,21 @@ class RideTracking extends Model
         'heading' => 'integer',
         'recorded_at' => 'datetime',
     ];
+
+    /**
+     * Boot the model
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        
+        // Auto-generate UUID for external_id when creating a new record
+        static::creating(function ($rideTracking) {
+            if (empty($rideTracking->external_id)) {
+                $rideTracking->external_id = \Illuminate\Support\Str::uuid();
+            }
+        });
+    }
 
     /**
      * Get the reservation that this tracking belongs to.

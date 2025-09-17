@@ -270,7 +270,7 @@ admin_abang/
 - Booking creation and management
 - Driver assignment
 - Status tracking
-- Payment integration ready
+- Notification system ready
 
 ### **5. Real-time Features**
 - Driver location tracking
@@ -332,7 +332,7 @@ admin_abang/
 1. **Start Mobile App Development** (React Native or Flutter)
 2. **Add More API Controllers** (User, Location, Driver, Reservation)
 3. **Implement Real-time Notifications**
-4. **Add Payment Integration**
+4. **Add Advanced Analytics**
 5. **Enhance Admin Panel Features**
 
 ### **Mobile Development Ready:**

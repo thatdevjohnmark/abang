@@ -16,7 +16,6 @@ class UserFactory extends Factory
             'profile_image' => null,
             'phone' => $this->faker->phoneNumber(),
             'user_type' => $userType,
-            'rating' => $this->faker->randomFloat(1, 0, 5),
             'status' => $this->faker->randomElement(['active', 'inactive', 'banned']),
         ];
     }

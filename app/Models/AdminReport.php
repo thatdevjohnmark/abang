@@ -9,6 +9,7 @@ class AdminReport extends Model
 {
     protected $fillable = [
         'title',
+        'type',
         'generated_by',
         'data',
     ];
@@ -22,6 +23,6 @@ class AdminReport extends Model
      */
     public function generatedBy(): BelongsTo
     {
-        return $this->belongsTo(Admin::class, 'generated_by');
+        return $this->belongsTo(User::class, 'generated_by');
     }
 }

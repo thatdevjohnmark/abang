@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
 
 class Route extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $table = 'routes';
 
@@ -15,14 +17,36 @@ class Route extends Model
         'name',
         'origin_location_id',
         'destination_location_id',
+        'fare_amount',
         'distance_km',
         'estimated_time_min',
+        'status',
+        'waypoints',
+        'description',
+        'external_id',
     ];
 
     protected $casts = [
+        'fare_amount' => 'decimal:2',
         'distance_km' => 'decimal:2',
         'estimated_time_min' => 'integer',
+        'waypoints' => 'array',
     ];
+
+    /**
+     * Boot the model
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        
+        // Auto-generate UUID for external_id when creating a new record
+        static::creating(function ($route) {
+            if (empty($route->external_id)) {
+                $route->external_id = \Illuminate\Support\Str::uuid();
+            }
+        });
+    }
 
     /**
      * Get the origin location
@@ -75,7 +99,9 @@ class Route extends Model
      */
     public function getRouteDescriptionAttribute()
     {
-        return "{$this->originLocation->name} → {$this->destinationLocation->name}";
+        $origin = $this->originLocation?->name ?? 'N/A';
+        $destination = $this->destinationLocation?->name ?? 'N/A';
+        return "{$origin} → {$destination}";
     }
 
     /**
@@ -90,5 +116,17 @@ class Route extends Model
             ->orWhereHas('destinationLocation', function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%");
             });
+    }
+
+    /**
+     * Get the activity log options for the model.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly(['name', 'origin_location_id', 'destination_location_id', 'distance_km', 'fare_amount', 'status'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn(string $eventName) => "Route {$eventName}");
     }
 }

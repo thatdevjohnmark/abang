@@ -19,6 +19,7 @@ class RideHistory extends Model
         'total_distance',
         'final_fare',
         'rating_by_passenger',
+        'external_id',
     ];
 
     protected $casts = [
@@ -29,6 +30,21 @@ class RideHistory extends Model
         'final_fare' => 'decimal:2',
         'rating_by_passenger' => 'integer',
     ];
+
+    /**
+     * Boot the model
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        
+        // Auto-generate UUID for external_id when creating a new record
+        static::creating(function ($rideHistory) {
+            if (empty($rideHistory->external_id)) {
+                $rideHistory->external_id = \Illuminate\Support\Str::uuid();
+            }
+        });
+    }
 
     /**
      * Get the reservation that this history belongs to.

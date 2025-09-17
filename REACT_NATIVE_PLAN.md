@@ -294,7 +294,7 @@ const LoginScreen = ({ navigation }) => {
 - [ ] Reservation details
 - [ ] Cancellation functionality
 - [ ] Booking confirmation
-- [ ] Payment integration (if needed)
+- [ ] Advanced analytics (if needed)
 
 ### Phase 5: Real-time Features (Week 6)
 - [ ] WebSocket integration

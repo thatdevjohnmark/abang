@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    'openrouteservice' => [
+        // Accept either OPENROUTESERVICE_KEY or legacy ORS_KEY
+        'key' => env('OPENROUTESERVICE_KEY', env('ORS_KEY')),
+        'base_url' => env('OPENROUTESERVICE_BASE_URL', 'https://api.openrouteservice.org'),
+    ],
+
+    'google_maps' => [
+        'api_key' => env('GOOGLE_MAPS_API_KEY'),
+    ],
+
 ];

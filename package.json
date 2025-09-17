@@ -1,22 +1,31 @@
 {
-    "$schema": "https://json.schemastore.org/package.json",
+    "name": "abang-transportation",
     "private": true,
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "watch": "vite build --watch",
+        "hot": "vite --host",
+        "queue": "php artisan queue:work --tries=3 --timeout=60",
+        "horizon": "php artisan horizon",
+        "telescope": "php artisan telescope:install",
+        "dev:all": "concurrently \"npm run dev\" \"npm run queue\"",
+        "optimize": "php artisan optimize && php artisan config:cache && php artisan route:cache && php artisan view:cache",
+        "fresh": "php artisan migrate:fresh --seed",
+        "test": "php artisan test"
     },
     "devDependencies": {
-        "@tailwindcss/vite": "^4.0.0",
-        "autoprefixer": "^10.4.21",
-        "axios": "^1.8.2",
-        "concurrently": "^9.0.1",
-        "laravel-vite-plugin": "^1.2.0",
-        "postcss": "^8.5.6",
-        "tailwindcss": "^4.1.11",
-        "vite": "^6.2.4"
+        "@popperjs/core": "^2.11.8",
+        "axios": "^1.6.4",
+        "bootstrap": "^5.3.2",
+        "laravel-vite-plugin": "^1.0.0",
+        "sass": "^1.69.5",
+        "vite": "^7.1.4"
     },
     "dependencies": {
-        "bootstrap": "^5.3.6"
+        "concurrently": "^8.2.2",
+        "laravel-echo": "^1.16.0",
+        "pusher-js": "^8.4.0-rc2"
     }
 }

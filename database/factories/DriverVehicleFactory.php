@@ -19,12 +19,9 @@ class DriverVehicleFactory extends Factory
      */
     public function definition(): array
     {
-        $vehicleTypes = ['Modern Jeepey'];
-        $capacities = [4, 8, 12, 20, 40, 2];
-        
         return [
             'driver_id' => User::factory()->driver(),
-            'vehicle_type' => 'Modern Jeepney',
+            'vehicle_type' => self::ALLOWED_TYPE,
             'plate_number' => strtoupper($this->faker->bothify('???-####')),
             'capacity' => $this->faker->randomElement([20, 30, 40]),
         ];
@@ -38,12 +35,13 @@ class DriverVehicleFactory extends Factory
         return $this->state(function (array $attributes) use ($driver) {
             return [
                 'driver_id' => $driver->id,
+                'operator_id' => $driver->operator_id,
             ];
         });
     }
 
     /**
-     * Create van vehicle
+     * Create van vehicle (only if enum updated)
      */
     public function van()
     {
@@ -56,7 +54,7 @@ class DriverVehicleFactory extends Factory
     }
 
     /**
-     * Create bus vehicle
+     * Create bus vehicle (only if enum updated)
      */
     public function bus()
     {

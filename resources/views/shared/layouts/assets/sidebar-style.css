@@ -1,0 +1,524 @@
+/* Icon Styling Fixes */
+.fas, .far, .fab {
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "Font Awesome 6 Brands" !important;
+    font-weight: 900 !important;
+}
+
+/* Ensure icons are visible */
+.bg-primary .fas,
+.bg-primary .far,
+.bg-primary .fab {
+    color: white !important;
+}
+
+/* Icon circle backgrounds */
+.icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+.icon-circle-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}
+
+.icon-circle-md {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+.icon-circle-lg {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+}
+
+.icon-circle-xl {
+    width: 64px;
+    height: 64px;
+    font-size: 24px;
+}
+
+/* ABANG Brand Color System - Light Mode */
+:root {
+    /* Primary Brand Colors */
+    --primary-color: #1E90FF;        /* Primary blue */
+    --primary-hover: #0D75D9;        /* Primary blue hover */
+    --secondary-color: #87CEEB;      /* Light blue secondary */
+    --accent-color: #4169E1;         /* Royal blue accent */
+    
+    /* Background Colors */
+    --main-bg: #F7F9FC;              /* Main light gray background */
+    --card-bg: #FFFFFF;              /* Pure white for cards */
+    --section-bg: #E6F2FF;           /* Light blue section background */
+    
+    /* Text Colors */
+    --text-primary: #333333;         /* Dark gray primary text */
+    --text-secondary: #666666;       /* Medium gray secondary text */
+    --text-muted: #999999;           /* Muted text */
+    
+    /* Status Colors */
+    --success-color: #4CAF50;        /* Success green */
+    --warning-color: #FFC107;        /* Warning yellow */
+    --error-color: #F44336;          /* Error red */
+    --info-color: #2196F3;           /* Info blue */
+    
+    /* Interactive Elements */
+    --button-disabled: #CCCCCC;      /* Disabled button */
+    --border-color: #CCCCCC;         /* Light border */
+    --border-light: #E6E6E6;         /* Lighter border */
+    
+    /* Shadows */
+    --shadow-subtle: rgba(0,0,0,0.05);
+    --shadow-card: rgba(0,0,0,0.08);
+    --shadow-hover: rgba(0,0,0,0.12);
+}
+
+body {
+    font-family: var(--font-family-primary);
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.sidebar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    min-height: 100vh;
+    box-shadow: 2px 0 15px var(--shadow-card);
+    border-right: 1px solid var(--border-light);
+}
+
+.sidebar .nav-link {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    color: rgba(255,255,255,0.9) !important;
+    border-radius: 8px;
+    margin: 2px 0;
+    transition: all 0.3s ease;
+    padding: 0.75rem 1rem;
+    line-height: var(--line-height-tight);
+}
+
+.sidebar .nav-link:hover {
+    color: white !important;
+    background-color: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.sidebar .nav-link.active {
+    background-color: rgba(255,255,255,0.25);
+    color: white !important;
+    border-left: 4px solid white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: white;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.brand-logo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* User Info Section */
+.user-info-section {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+    object-fit: cover; /* Ensures the image covers the area without distortion */
+    transition: all 0.3s ease;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+    border-color: white;
+}
+
+.main-content {
+    background-color: var(--main-bg);
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 2px 15px var(--shadow-subtle);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 20px var(--shadow-card);
+    transform: translateY(-2px);
+}
+
+/* Button Styles */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(30, 144, 255, 0.3);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* Table Styles */
+.table {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px var(--shadow-subtle);
+}
+
+.table thead th {
+    background-color: var(--section-bg);
+    border: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 1rem;
+}
+
+.table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-primary);
+}
+
+.table tbody tr:hover {
+    background-color: var(--section-bg);
+}
+
+/* Badge Styles */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+}
+
+.badge-success {
+    background-color: var(--success-color);
+}
+
+.badge-warning {
+    background-color: var(--warning-color);
+    color: var(--text-primary);
+}
+
+.badge-danger {
+    background-color: var(--error-color);
+}
+
+.badge-info {
+    background-color: var(--info-color);
+}
+
+/* Form Styles */
+.form-control, .form-select {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem;
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(30, 144, 255, 0.15);
+    background-color: var(--card-bg);
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* Enhanced Dropdown Styles */
+.sidebar .dropdown-menu {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    margin-top: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+.sidebar .dropdown-item {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--text-primary);
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 4px 8px;
+    transition: all 0.3s ease;
+    line-height: var(--line-height-tight);
+}
+
+.sidebar .dropdown-item:hover {
+    background-color: var(--section-bg);
+    color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.sidebar .dropdown-item.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar .dropdown-toggle::after {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+.sidebar .dropdown.show .dropdown-toggle::after {
+    transform: rotate(180deg);
+}
+
+.sidebar .nav-link.text-danger:hover {
+    background-color: #dc3545 !important;
+    color: white !important;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+}
+
+/* Modal: Enhanced ABANG styling */
+.modal-header.modal-brand {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    color: #fff;
+    border-bottom: none;
+    padding: 0.75rem 1rem;
+}
+.modal-header.modal-brand .btn-close {
+    filter: invert(1) grayscale(100%);
+    opacity: .85;
+}
+.modal-content.modal-elevated {
+    border-radius: 14px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 12px 30px var(--shadow-card);
+    transition: all 0.3s ease;
+}
+.modal-footer {
+    border-top: 1px solid var(--border-light);
+    background-color: var(--section-bg);
+    padding: 0.5rem 1rem;
+}
+.modal-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    color: var(--text-secondary);
+    animation: fadeIn 0.3s ease;
+}
+.spinner-brand {
+    width: 2rem; height: 2rem; 
+    border: 3px solid var(--section-bg);
+    border-top-color: var(--primary-color); 
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Modal transitions - optimized for performance */
+.modal-dialog {
+    transition: transform 220ms ease, opacity 220ms ease;
+    will-change: transform, opacity;
+}
+
+/* Enhanced modal animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal content animations */
+.modal-body > * {
+    animation: fadeIn 0.4s ease;
+}
+
+/* Form enhancements */
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-rgb), 0.25);
+}
+
+/* Validation feedback styling */
+.modal-body .is-invalid {
+    border-color: #dc3545;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Loading button animation */
+.btn .fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Modal footer enhancements */
+.modal-footer-info {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* Responsive modal adjustments */
+@media (max-width: 768px) {
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    .modal-header.modal-brand {
+        padding: 0.5rem 0.75rem;
+    }
+    .modal-header.modal-brand .modal-title {
+        font-size: 1rem;
+    }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Utility: opt-out of modal via data-no-modal */
+a[data-no-modal="true"], button[data-no-modal="true"] { cursor: pointer; }
+
+/* Status Indicators */
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.status-online {
+    background-color: var(--success-color);
+    box-shadow: 0 0 6px var(--success-color);
+}
+
+.status-offline {
+    background-color: var(--text-muted);
+}
+
+.status-busy {
+    background-color: var(--warning-color);
+    box-shadow: 0 0 6px var(--warning-color);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        min-height: unset;
+        z-index: 1000;
+        border-radius: 0;
+        padding: 0;
+    }
+    
+    .sidebar .nav {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        height: 100%;
+    }
+    
+    .sidebar .nav-link {
+        flex: 1;
+        text-align: center;
+        padding: 8px 4px;
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        font-size: 0.75rem;
+    }
+    
+    .brand-section {
+        display: none;
+    }
+    
+    .main-content {
+        padding: 1rem;
+        margin-bottom: 60px;
+    }
+    
+    .sidebar .dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        box-shadow: none;
+        background-color: rgba(255, 255, 255, 0.9);
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
+    
+    .sidebar .dropdown-item {
+        margin: 0;
+        border-radius: 0;
+        padding: 12px 16px;
+        color: var(--text-primary);
+    }
+    
+    .user-info-section {
+        display: none;
+    }
+}

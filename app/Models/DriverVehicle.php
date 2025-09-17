@@ -13,16 +13,42 @@ class DriverVehicle extends Model
 
     protected $fillable = [
         'driver_id',
+        'operator_id', // for easier querying of operator vehicles
         'vehicle_type',
         'plate_number',
-        'capacity',
+        'body_number',
         'model',
         'color',
+        'capacity',
+        'status',
+        'last_location_update',
+        'features',
+        'registration_date',
+        'insurance_expiry',
+        'notes',
     ];
 
     protected $casts = [
         'capacity' => 'integer',
+        'fuel_efficiency' => 'decimal:2',
+        'features' => 'array',
+        'registration_date' => 'date',
+        'insurance_expiry' => 'date',
     ];
+
+    /**
+     * Boot method to auto-generate UUIDs
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            if (empty($model->external_id)) {
+                $model->external_id = \Illuminate\Support\Str::uuid();
+            }
+        });
+    }
 
     /**
      * Get the driver that owns this vehicle
@@ -30,6 +56,22 @@ class DriverVehicle extends Model
     public function driver()
     {
         return $this->belongsTo(User::class, 'driver_id');
+    }
+
+    /**
+     * Get the operator that owns this vehicle
+     */
+    public function operator()
+    {
+        return $this->belongsTo(User::class, 'operator_id');
+    }
+
+    /**
+     * Get the reservations for this vehicle
+     */
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class, 'vehicle_id');
     }
 
     /**

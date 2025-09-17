@@ -16,6 +16,7 @@ class UserLocation extends Model
         'latitude',
         'longitude',
         'speed',
+        'external_id',
     ];
 
     protected $casts = [
@@ -23,6 +24,21 @@ class UserLocation extends Model
         'longitude' => 'decimal:7',
         'speed' => 'float',
     ];
+
+    /**
+     * Boot the model
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        
+        // Auto-generate UUID for external_id when creating a new record
+        static::creating(function ($location) {
+            if (empty($location->external_id)) {
+                $location->external_id = \Illuminate\Support\Str::uuid();
+            }
+        });
+    }
 
     /**
      * Get the user that owns this location

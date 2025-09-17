@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('ride_history', function (Blueprint $table) {
             $table->id();
+            $table->uuid('external_id')->unique()->after('id');
             $table->unsignedBigInteger('reservation_id');
             $table->unsignedBigInteger('passenger_id');
             $table->unsignedBigInteger('driver_id');
@@ -34,6 +35,7 @@ return new class extends Migration
             $table->index('passenger_id');
             $table->index('driver_id');
             $table->index('started_at');
+            $table->index('external_id');
         });
     }
 

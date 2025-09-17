@@ -181,8 +181,7 @@ notifications.user_id → users.id
 1. **Mobile App Backend APIs**
 2. **Real-time Location Tracking**
 3. **Reservation System**
-4. **Payment Integration**
-5. **Notification System**
+4. **Notification System**
 
 ### **📋 Planned Features**
 1. **Passenger Management**

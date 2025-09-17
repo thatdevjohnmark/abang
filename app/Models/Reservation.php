@@ -23,6 +23,7 @@ class Reservation extends Model
         'passengers_on_board',
         'current_location_lat',
         'current_location_lng',
+        'external_id',
     ];
 
     protected $casts = [
@@ -36,6 +37,21 @@ class Reservation extends Model
         'current_location_lng' => 'decimal:8',
         'passengers_on_board' => 'integer',
     ];
+
+    /**
+     * Boot the model
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        
+        // Auto-generate UUID for external_id when creating a new record
+        static::creating(function ($reservation) {
+            if (empty($reservation->external_id)) {
+                $reservation->external_id = \Illuminate\Support\Str::uuid();
+            }
+        });
+    }
 
     /**
      * Get the passenger that made this reservation.

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->timestamps();
             
             // Foreign key constraint
-            $table->foreign('generated_by')->references('id')->on('admins')->onDelete('cascade');
+            $table->foreign('generated_by')->references('id')->on('users')->onDelete('cascade');
             
             // Indexes for faster queries
             $table->index('generated_by');

@@ -214,7 +214,7 @@
             </div>
             <div class="col-lg-6 order-md-1 order-lg-2">
                 <div class="map-container" id="map">
-                    @include('partials.map', ['drivers' => $drivers])
+                    @include('shared.partials.map', ['drivers' => $drivers])
                 </div>
             </div>
         </div>

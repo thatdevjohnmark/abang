@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $report->title ?? 'Report' }}</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background: #fff;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .header .subtitle {
+            color: #6c757d;
+            margin: 5px 0 0 0;
+            font-size: 14px;
+        }
+        
+        .report-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .info-item {
+            flex: 1;
+            margin: 0 10px;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .data-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #007bff;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-left: 4px solid #007bff;
+            padding-left: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 8px 12px;
+            text-align: left;
+            font-size: 12px;
+        }
+        
+        th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border-left: 4px solid #007bff;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 10px;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+            padding-top: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+        
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .badge-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        .badge-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .badge-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .badge-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 40px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        @page {
+            margin: 1cm;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>{{ $report->title ?? 'System Report' }}</h1>
+        <div class="subtitle">Generated on {{ $report->created_at ? $report->created_at->format('F d, Y \a\t H:i') : 'Unknown Date' }}</div>
+    </div>
+    
+    <!-- Report Information -->
+    <div class="report-info">
+        <div class="info-item">
+            <div class="info-label">Report Type</div>
+            <div class="info-value">{{ ucwords(str_replace('_', ' ', $report->type ?? 'unknown')) }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Generated By</div>
+            <div class="info-value">{{ $report->generatedBy->name ?? 'System' }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Report ID</div>
+            <div class="info-value">#{{ $report->id ?? 'N/A' }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Data Points</div>
+            <div class="info-value">{{ is_array($report->data) ? count($report->data) : 0 }}</div>
+        </div>
+    </div>
+    
+    <!-- Report Data -->
+    <div class="data-section">
+        <div class="section-title">Report Data</div>
+        
+        @if($report->data && is_array($report->data))
+            @php
+                $reportData = $report->data;
+                $summary = $reportData['summary'] ?? null;
+                $data = $reportData['data'] ?? $reportData;
+                
+                // Ensure data is an array
+                if (!is_array($data)) {
+                    $data = [];
+                }
+            @endphp
+            
+            @if(is_array($data) && count($data) > 0)
+                @if($report->type === 'user_registrations')
+                    <!-- User Registrations Data -->
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>User Type</th>
+                                <th>Status</th>
+                                <th>Registered At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($data as $user)
+                                <tr>
+                                    <td>{{ $user['name'] ?? 'N/A' }}</td>
+                                    <td>{{ $user['email'] ?? 'N/A' }}</td>
+                                    <td>
+                                        <span class="badge badge-{{ ($user['user_type'] ?? '') === 'driver' ? 'warning' : (($user['user_type'] ?? '') === 'operator' ? 'info' : 'secondary') }}">
+                                            {{ ucfirst($user['user_type'] ?? 'unknown') }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-{{ ($user['status'] ?? '') === 'active' ? 'success' : 'danger' }}">
+                                            {{ ucfirst($user['status'] ?? 'unknown') }}
+                                        </span>
+                                    </td>
+                                    <td>{{ isset($user['created_at']) ? \Carbon\Carbon::parse($user['created_at'])->format('M d, Y') : 'N/A' }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                
+                    <!-- User Registration Statistics -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">{{ count($data) }}</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">{{ count(array_filter($data, fn($user) => ($user['user_type'] ?? '') === 'driver')) }}</div>
+                            <div class="stat-label">Drivers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">{{ count(array_filter($data, fn($user) => ($user['user_type'] ?? '') === 'operator')) }}</div>
+                            <div class="stat-label">Operators</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">{{ count(array_filter($data, fn($user) => ($user['status'] ?? '') === 'active')) }}</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                    </div>
+                
+                @elseif($report->type === 'driver_performance')
+                    <!-- Driver Performance Data -->
+                    <div class="no-data">
+                        <h3>Driver Performance Report</h3>
+                        <p>Driver performance data is being collected. This report will include:</p>
+                        <ul style="text-align: left; display: inline-block;">
+                            <li>Driver ratings and reviews</li>
+                            <li>Trip completion rates</li>
+                            <li>Response times</li>
+                            <li>Performance metrics</li>
+                            <li>Safety metrics</li>
+                        </ul>
+                    </div>
+                    
+                    
+                @else
+                    <!-- Generic Data Display -->
+                    <table>
+                        <thead>
+                            <tr>
+                                @if(count($data) > 0)
+                                    @foreach(array_keys($data[0]) as $key)
+                                        <th>{{ ucwords(str_replace('_', ' ', $key)) }}</th>
+                                    @endforeach
+                                @endif
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($data as $row)
+                                <tr>
+                                    @foreach($row as $value)
+                                        <td>{{ is_array($value) ? json_encode($value) : $value }}</td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @endif
+            @else
+                <div class="no-data">
+                    <h3>No Data Available</h3>
+                    <p>This report does not contain any data to display.</p>
+                </div>
+            @endif
+        @else
+            <div class="no-data">
+                <h3>No Data Available</h3>
+                <p>This report does not contain any data to display.</p>
+            </div>
+        @endif
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>This report was generated by the ABANG Admin System on {{ now()->format('F d, Y \a\t H:i') }}</p>
+        <p>Report ID: #{{ $report->id ?? 'N/A' }} | Generated by: {{ $report->generatedBy->name ?? 'System' }}</p>
+    </div>
+</body>
+</html>
